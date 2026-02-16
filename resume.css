@@ -1,0 +1,217 @@
+/* =========================
+   Base / Reset
+========================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0b1020;
+  --surface: #111a33;
+  --surface-2: #0f1730;
+  --text: #e9ecf5;
+  --muted: #b7bfd6;
+  --accent: #6aa7ff;
+  --border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --radius: 16px;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 10% 0%, rgba(106, 167, 255, 0.25), transparent 60%),
+              radial-gradient(900px 500px at 90% 10%, rgba(120, 255, 214, 0.12), transparent 55%),
+              var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+p, ul, ol {
+  margin: 0.75rem 0;
+}
+
+ul {
+  padding-left: 1.2rem;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 0.75rem 0;
+}
+
+h1 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 1.25rem;
+  color: var(--text);
+}
+h3 {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+/* =========================
+   Layout Containers
+========================= */
+header,
+main,
+footer {
+  width: min(1100px, 92vw);
+  margin: 0 auto;
+}
+
+header {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.1rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+header nav {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+header nav a {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.03);
+}
+
+main {
+  margin-top: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+/* Sections */
+section {
+  padding: 1rem 1.1rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+section + section {
+  margin-top: 0;
+}
+
+/* Figure styling (for project pages too) */
+figure {
+  margin: 0.75rem 0 0 0;
+  padding: 0.75rem;
+  background: rgba(0,0,0,0.18);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Footer */
+footer {
+  margin: 1.25rem auto 2rem auto;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* =========================
+   Helpful “Resume-like” Classes (Optional)
+   Use these if your resume HTML has/needs structure.
+========================= */
+.resume {
+  display: grid;
+  gap: 1rem;
+}
+
+.card-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+  background: rgba(255,255,255,0.03);
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* =========================
+   RESPONSIVE: Mobile (default)
+   - Single column
+========================= */
+/* Default is already mobile-friendly. */
+
+/* =========================
+   RESPONSIVE: Desktop/Laptop
+   - Two-column layout (sidebar + main content)
+   - Kicks in at 900px+
+========================= */
+@media (min-width: 900px) {
+  main.resume {
+    grid-template-columns: 320px 1fr;
+    align-items: start;
+  }
+
+  /* If you label your sidebar section(s) with .sidebar, they’ll stick */
+  .sidebar {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+/* =========================
+   Large Desktop Polish (1920px looks great)
+========================= */
+@media (min-width: 1400px) {
+  header,
+  main,
+  footer {
+    width: min(1200px, 80vw);
+  }
+
+  h1 { font-size: 2.3rem; }
+  h2 { font-size: 1.35rem; }
+}
